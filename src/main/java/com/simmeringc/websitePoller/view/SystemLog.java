@@ -38,15 +38,15 @@ public class SystemLog {
         String line5 = "5. The Java WebPoller will continue to poll websites every interval and send alerts until the app is closed.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + "\n" + line1 + "\n" + line2 + "\n" + line3 + "\n" + line4 + "\n" + line5);
     }
-    public static void systemLogHTMLGetSuccessful() {
+    public static void systemLogHtmlGetSuccessful() {
         String newMessage = timeStamp() + " -" + " HTML get() successful.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
-    public static void systemLogHTMLGetFailed() {
-        String newMessage = timeStamp() + " -" + " HTML get() failed.";
+    public static void systemLogHtmlGetFailed(String url) {
+        String newMessage = timeStamp() + " -" + " HTML get() failed at " + url + ".";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
-    public static void systemLogValidateURLInputFailed() {
+    public static void systemLogValidateUrlInputFailed() {
         String newMessage = timeStamp() + " -" + " Invalid URL, please use the full URL from your browser's address bar.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
@@ -55,11 +55,23 @@ public class SystemLog {
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
     public static void systemLogValidateChangeThresholdInputFailed() {
-        String newMessage = timeStamp() + " -" + " Invalid threshold interval, please enter a positive integer or float.";
+        String newMessage = timeStamp() + " -" + " Invalid threshold interval, please enter a positive integer.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
     public static void systemLogValidatePollIntervalInputFailed() {
-        String newMessage = timeStamp() + " -" + " Invalid poll interval, please enter a positive integer or float.";
+        String newMessage = timeStamp() + " -" + " Invalid poll interval, please enter a positive integer.";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogUriFailed() {
+        String newMessage = timeStamp() + " -" + " Failed to open link.";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogOpeningBrowser() {
+        String newMessage = timeStamp() + " -" + " Opening link in browser.";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogOpeningMailClient() {
+        String newMessage = timeStamp() + " -" + " Opening mail client.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
 }
