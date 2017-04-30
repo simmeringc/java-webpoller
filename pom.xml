@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.simmeringc.websitePoller</groupId>
     <artifactId>website-poller</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>development</version>
     <build>
         <plugins>
             <plugin>
