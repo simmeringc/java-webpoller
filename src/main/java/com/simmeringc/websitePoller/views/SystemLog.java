@@ -38,8 +38,8 @@ public class SystemLog {
         String line5 = "5. The Java WebPoller will continue to poll websites every interval and send alerts until the app is closed.";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + "\n" + line1 + "\n" + line2 + "\n" + line3 + "\n" + line4 + "\n" + line5 + "\n");
     }
-    public static void systemLogHtmlGetSuccessful() {
-        String newMessage = timeStamp() + " -" + " HTML get() successful.";
+    public static void systemLogHtmlGetSuccessful(String url) {
+        String newMessage = timeStamp() + " -" + " HTML get() successful on " + url + ", starting tracker...";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
     public static void systemLogHtmlGetFailed(String url) {
@@ -76,6 +76,22 @@ public class SystemLog {
     }
     public static void systemLogTerminateTracker(String url) {
         String newMessage = timeStamp() + " -" + " Tracker for " + url + " termianted.";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogEmailSent(String email) {
+        String newMessage = timeStamp() + " -" + " Email sent to  " + email + " **********";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogEmailFailed(String email) {
+        String newMessage = timeStamp() + " -" + " Email to " + email + " FAILED to send.";
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogDiffDetected(String url, String threshold) {
+        String newMessage = timeStamp() + " - " + threshold + " diff detechted at: " + url;
+        systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
+    }
+    public static void systemLogTrackerStarted(String url) {
+        String newMessage = timeStamp() + " - " + " New tracker polling " + url + ".";
         systemLogTextArea.setText(systemLogTextArea.getText() + "\n" + newMessage);
     }
 }
