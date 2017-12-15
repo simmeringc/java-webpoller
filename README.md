@@ -81,11 +81,8 @@ is present but wrong, such as a bad port, is reported in the log and leaves aler
 For Gmail, use `smtp.gmail.com` on port 587 and an
 [app password](https://support.google.com/accounts/answer/185833) instead of your normal password.
 
-## Notes
+## Limitations
 
 - Only plain HTML is read. Pages built by JavaScript or behind a login are not seen.
 - Trackers are not saved between runs.
 - Fetches time out after 15 seconds and read at most 5 MB of a page.
-- Built with [jsoup](https://jsoup.org/), [diff-match-patch](https://central.sonatype.com/artifact/org.bitbucket.cowwoc/diff-match-patch/1.2)
-  and [Angus Mail](https://eclipse-ee4j.github.io/angus-mail/).
-- Tests run offline, and CI builds on Java 17 and 21.
