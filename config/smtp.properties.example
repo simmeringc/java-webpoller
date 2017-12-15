@@ -1,0 +1,20 @@
+# Java WebPoller SMTP settings.
+#
+# Copy this file to ~/.config/java-webpoller/smtp.properties (or point
+# WEBPOLLER_CONFIG at it) and fill in your own values. Keep it out of git.
+# Every key can also be set as an environment variable, which wins over the
+# file: smtp.host -> WEBPOLLER_SMTP_HOST, smtp.password -> WEBPOLLER_SMTP_PASSWORD.
+# A blank variable counts as unset. Lines are key=value and values are taken
+# literally, so there is no quoting or escaping, even for a password with a
+# backslash. smtp.host and either smtp.from or smtp.username are required.
+
+# Gmail example. Gmail needs an app password (Google Account > Security >
+# 2-Step Verification > App passwords), not your normal password.
+smtp.host=smtp.gmail.com
+smtp.port=587
+# starttls (port 587), ssl (port 465) or none (local test server only)
+smtp.security=starttls
+smtp.username=you@example.com
+smtp.password=your-app-password
+# Sender address. Defaults to smtp.username.
+smtp.from=you@example.com
