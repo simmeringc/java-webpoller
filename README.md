@@ -12,6 +12,10 @@ changed, and sends an email when a change crosses a threshold you set.
 
 ![Java WebPoller tracking four websites](docs/images/main-window.png)
 
+Click the Diff percentage on a tile to open the Diff window, which shows the words added and removed.
+
+![The Diff window showing changed prices struck through in red and replaced in green](docs/images/diff-window.png)
+
 ## Features
 
 - **Multiple trackers:** Track several sites at once, each in its own tile with its own change threshold and polling interval.
@@ -85,18 +89,3 @@ For Gmail, use `smtp.gmail.com` on port 587 and an
 - Built with [jsoup](https://jsoup.org/), [diff-match-patch](https://central.sonatype.com/artifact/org.bitbucket.cowwoc/diff-match-patch/1.2)
   and [Angus Mail](https://eclipse-ee4j.github.io/angus-mail/).
 - Tests run offline, and CI builds on Java 17 and 21.
-
-## More screenshots
-
-<details>
-<summary>The Diff window</summary>
-
-<br>
-
-<img src="docs/images/diff-window.png" width="600" alt="The Diff window showing changed prices struck through in red and replaced in green">
-
-</details>
-
-## License
-
-[MIT](LICENSE) © Conner Simmering
