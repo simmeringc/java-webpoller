@@ -47,7 +47,7 @@ threshold, the tracker records the change, sends an alert and makes the new page
 the next change can alert again. Markup, scripts and styles are ignored, so changes to tags,
 attributes and tracking scripts do not count.
 
-## Build and run
+## Getting started
 
 You need Java 17 or newer and Maven 3.9 or newer.
 
