@@ -16,6 +16,14 @@ Click the Diff percentage on a tile to open the Diff window, which shows the wor
 
 ![The Diff window showing changed prices struck through in red and replaced in green](docs/images/diff-window.png)
 
+## Contents
+
+1. [Features](#features)
+2. [How change detection works](#how-change-detection-works)
+3. [Getting started](#getting-started)
+4. [Email alerts](#email-alerts)
+5. [Limitations](#limitations)
+
 ## Features
 
 - **Multiple trackers:** Track several sites at once, each in its own tile with its own change threshold and polling interval.
