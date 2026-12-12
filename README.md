@@ -10,22 +10,41 @@
 A Java Swing desktop app that watches web pages for changes, shows a word-level diff of what
 changed, and can email you when a change reaches your threshold.
 
+WebPoller compares the text of two page versions using a variation of the
+[Sørensen–Dice coefficient](https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient).
+
+<img src="docs/images/similarity-formula.png" width="330" alt="similarity(s1, s2) = 2 x |pairs(s1) intersect pairs(s2)| / (|pairs(s1)| + |pairs(s2)|)">
+
+**FRANCE** and **FRENCH** each have five adjacent letter pairs. They share two, **FR** and **NC**.
+
+<img src="docs/images/similarity-example.png" width="600" alt="Worked example: similarity(FRANCE, FRENCH) = 2 x 2 / (5 + 5) = 0.4">
+
+That gives **40% similarity**. WebPoller reports the remaining **60% as the difference**.
+
+## Contents
+
+1. [How change detection works](#how-change-detection-works)
+2. [Features](#features)
+3. [Getting started](#getting-started)
+4. [Email alerts](#email-alerts)
+5. [Limitations](#limitations)
+
+## How change detection works
+
+The first fetch sets the baseline. Each tracker polls on its own background thread and
+compares the latest page text with that baseline. Repeated pairs count each time they
+appear. A one-character word counts as a single pair, so a changed digit still registers.
+
+Small changes can accumulate. Once the difference reaches your threshold, WebPoller
+records the change, sends an alert if enabled and uses the new page as the baseline.
+
+## Features
+
 ![Java WebPoller tracking four websites with the activity log below](docs/images/main-window.png)
 
 Click the Diff percentage on a tile to open the Diff window, which shows the words added and removed.
 
 ![The Diff window showing changed prices struck through in red and replaced in green](docs/images/diff-window.png)
-
-## Contents
-
-1. [Features](#features)
-2. [Architecture](#architecture)
-3. [How change detection works](#how-change-detection-works)
-4. [Getting started](#getting-started)
-5. [Email alerts](#email-alerts)
-6. [Limitations](#limitations)
-
-## Features
 
 - **Multiple trackers:** Track several sites at once, each in its own tile with its own change threshold and polling interval.
 - **Live difference:** Each tile shows the current difference from the baseline as a percentage.
@@ -36,46 +55,10 @@ Click the Diff percentage on a tile to open the Diff window, which shows the wor
 - **Terminate:** Stop any tracker and remove its tile with its **Terminate** button.
 - **Sample sites:** Pick a busy tech site from **Debug > Sample sites** to fill the form and try the app right away, with email alerts off.
 
-## Architecture
+## Getting started
 
 Java WebPoller began in April 2017 as a Java 8 Swing app with page tracking, a diff view and
 email alerts. A later update moved the build to Java 17 and added configurable SMTP settings.
-
-The first fetch sets the baseline. Each tracker then polls on its own background thread.
-
-```mermaid
-flowchart TD
-    A[MainWindow] -->|Initial page| B[TrackerTile]
-    B -->|Each interval| C[WebPoller fetches the page]
-    C --> D{Text difference from baseline}
-    D -->|Below threshold| E[Keep baseline]
-    D -->|At or above threshold| F[Record change and replace baseline]
-    E --> G[Update Swing tile]
-    F --> G
-    G -->|Click percentage| H[Show word diff]
-    F -.->|Alerts enabled| I[EmailAlerter sends via SMTP]
-```
-
-## How change detection works
-
-Each poll compares the visible text of the page with the baseline by counting the adjacent letter
-pairs that both texts share. This is a variation of the
-[Sørensen-Dice coefficient](https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient).
-"FRANCE" gives the pairs FR, RA, AN, NC, CE, and a pair that appears several times counts several
-times:
-
-<img src="docs/images/similarity-formula.png" width="330" alt="similarity(s1, s2) = 2 x |pairs(s1) intersect pairs(s2)| / (|pairs(s1)| + |pairs(s2)|)">
-
-For example, FRANCE and FRENCH share the pairs FR and NC:
-
-<img src="docs/images/similarity-example.png" width="600" alt="Worked example: similarity(FRANCE, FRENCH) = 2 x 2 / (5 + 5) = 0.4">
-
-A one-character word counts as a single pair, so a changed digit still registers. The app shows
-the difference as a percentage, 100% minus the similarity. In this example, 40% similarity
-means a 60% difference. Changes below the threshold can accumulate because the baseline stays
-the same until the threshold is reached.
-
-## Getting started
 
 You need Java 17 or newer and Maven 3.9 or newer.
 
