@@ -1,10 +1,12 @@
-<h1 align="center">Java WebPoller</h1>
+<h1 align="center">
+  Java WebPoller<br>
+  <sub>Track Changes to Web Pages</sub>
+</h1>
 
 <p align="center">
+  <a href="https://github.com/simmeringc/java-webpoller/actions/workflows/build.yml"><img src="https://github.com/simmeringc/java-webpoller/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Java-17%2B-ED8B00.svg" alt="Java 17+">
-  <img src="https://img.shields.io/badge/Swing-desktop%20app-5382A1.svg" alt="Swing desktop app">
-  <a href="https://github.com/simmeringc/java-webpoller/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/simmeringc/java-webpoller/build.yml?label=build" alt="Build"></a>
+  <a href="pom.xml"><img src="https://img.shields.io/badge/Java-17%2B-ED8B00.svg" alt="Java 17+"></a>
 </p>
 
 Java WebPoller is a Swing desktop app that watches multiple web pages and shows exactly
