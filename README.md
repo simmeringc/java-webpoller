@@ -10,6 +10,8 @@
 A Java Swing desktop app that watches web pages for changes, shows a word-level diff of what
 changed, and can email you when a change reaches your threshold.
 
+![Java WebPoller tracking four websites with the activity log below](docs/images/main-window.png)
+
 Click the Diff percentage on a tile to open the Diff window, which shows the words added and removed.
 
 ![The Diff window showing changed prices struck through in red and replaced in green](docs/images/diff-window.png)
@@ -87,10 +89,6 @@ java -jar target/java-webpoller.jar
 Enter a URL, an optional email address, the change threshold in percent and the poll interval in
 seconds, then press Enter. **Debug > Sample sites** fills the form with a busy tech site, a 30 second
 interval and an example address, with email alerts off.
-
-![Four trackers in the main window with Debug > Sample sites open](docs/images/main-window.png)
-
-*The main window with four active trackers and the Debug > Sample sites menu open.*
 
 Click **Terminate** on a tile to stop that tracker.
 
