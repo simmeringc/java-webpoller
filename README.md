@@ -8,9 +8,7 @@
 </p>
 
 A Java Swing desktop app that watches web pages for changes, shows a word-level diff of what
-changed, and sends an email when a change crosses a threshold you set.
-
-![Java WebPoller tracking four websites](docs/images/main-window.png)
+changed, and can email you when a change reaches your threshold.
 
 Click the Diff percentage on a tile to open the Diff window, which shows the words added and removed.
 
@@ -19,10 +17,11 @@ Click the Diff percentage on a tile to open the Diff window, which shows the wor
 ## Contents
 
 1. [Features](#features)
-2. [How change detection works](#how-change-detection-works)
-3. [Getting started](#getting-started)
-4. [Email alerts](#email-alerts)
-5. [Limitations](#limitations)
+2. [Architecture](#architecture)
+3. [How change detection works](#how-change-detection-works)
+4. [Getting started](#getting-started)
+5. [Email alerts](#email-alerts)
+6. [Limitations](#limitations)
 
 ## Features
 
@@ -34,6 +33,26 @@ Click the Diff percentage on a tile to open the Diff window, which shows the wor
 - **Activity log:** A time-stamped log records tracker starts, detected changes, sent alerts and failed fetches, which are retried on the next poll.
 - **Terminate:** Stop any tracker and remove its tile with its **Terminate** button.
 - **Sample sites:** Pick a busy tech site from **Debug > Sample sites** to fill the form and try the app right away, with email alerts off.
+
+## Architecture
+
+Java WebPoller began in April 2017 as a Java 8 Swing app with page tracking, a diff view and
+email alerts. A later update moved the build to Java 17 and added configurable SMTP settings.
+
+The first fetch sets the baseline. Each tracker then polls on its own background thread.
+
+```mermaid
+flowchart TD
+    A[MainWindow] -->|Initial page| B[TrackerTile]
+    B -->|Each interval| C[WebPoller fetches the page]
+    C --> D{Text difference from baseline}
+    D -->|Below threshold| E[Keep baseline]
+    D -->|At or above threshold| F[Record change and replace baseline]
+    E --> G[Update Swing tile]
+    F --> G
+    G -->|Click percentage| H[Show word diff]
+    F -.->|Alerts enabled| I[EmailAlerter sends via SMTP]
+```
 
 ## How change detection works
 
@@ -50,10 +69,9 @@ For example, FRANCE and FRENCH share the pairs FR and NC:
 <img src="docs/images/similarity-example.png" width="600" alt="Worked example: similarity(FRANCE, FRENCH) = 2 x 2 / (5 + 5) = 0.4">
 
 A one-character word counts as a single pair, so a changed digit still registers. The app shows
-the difference as a percentage, 100% minus the similarity. When the difference reaches your
-threshold, the tracker records the change, sends an alert and makes the new page its baseline, so
-the next change can alert again. Markup, scripts and styles are ignored, so changes to tags,
-attributes and tracking scripts do not count.
+the difference as a percentage, 100% minus the similarity. In this example, 40% similarity
+means a 60% difference. Changes below the threshold can accumulate because the baseline stays
+the same until the threshold is reached.
 
 ## Getting started
 
@@ -69,6 +87,10 @@ java -jar target/java-webpoller.jar
 Enter a URL, an optional email address, the change threshold in percent and the poll interval in
 seconds, then press Enter. **Debug > Sample sites** fills the form with a busy tech site, a 30 second
 interval and an example address, with email alerts off.
+
+![Four trackers in the main window with Debug > Sample sites open](docs/images/main-window.png)
+
+*The main window with four active trackers and the Debug > Sample sites menu open.*
 
 Click **Terminate** on a tile to stop that tracker.
 
